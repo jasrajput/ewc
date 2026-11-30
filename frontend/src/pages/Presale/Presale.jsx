@@ -46,7 +46,7 @@ import styles from "./Presale.module.css";
 // Testing start date.
 // For production, update this to November 1, 2026.
 const PRESALE_START = Date.UTC(2026, 9, 28, 0, 0, 0);
-const PRESALE_END = Date.UTC(2026, 11, 1, 0, 0, 0);
+const PRESALE_END = Date.UTC(2027, 0, 14, 0, 0, 0);
 
 const PRESALE_PRICE = 0.01;
 
