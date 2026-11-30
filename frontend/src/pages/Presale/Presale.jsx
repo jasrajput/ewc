@@ -838,7 +838,7 @@ const Presale = () => {
 
             <div className={styles.countdownFooter}>
               <span>November 1, 2026</span>
-              <span>November 30, 2026</span>
+              <span>January 14, 2027</span>
             </div>
 
             <div className={styles.progressTrack}>
@@ -1520,7 +1520,7 @@ const Presale = () => {
             <div className={styles.timelineCard}>
               <span>02</span>
 
-              <h3>November 30, 2026</h3>
+              <h3>January 14, 2027</h3>
 
               <strong>Private Sale Ends</strong>
 
