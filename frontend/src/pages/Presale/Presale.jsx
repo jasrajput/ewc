@@ -796,9 +796,9 @@ const Presale = () => {
               </div>
 
               <div>
-                <span>PRIVATE SALE PERIOD</span>
-                <strong>30 Days</strong>
-                <small>November 2026</small>
+                <span>PRIVATE SALE ENDS</span>
+                  <strong>14 Jan 2027</strong>
+                <small>Staking starts on</small>
               </div>
             </div>
           </div>
