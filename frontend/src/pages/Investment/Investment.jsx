@@ -55,8 +55,8 @@ const EWC_DECIMALS = 18;
 const TX_SLIPPAGE_BPS = 100n; //1%
 const BPS = 10000n;
 
-// December 1, 2026, 00:00 UTC
-const STAKING_START = Date.UTC(2026, 11, 1, 0, 0, 0);
+// January 14, 2027, 00:00 UTC
+const STAKING_START = Date.UTC(2027, 0, 14, 0, 0, 0);
 
 // =========================================================
 // HELPERS
@@ -453,28 +453,6 @@ const Investment = () => {
     return minimum;
   };
 
-  const getMinAllocatedEWC = async (amountWei) => {
-    const [, expectedAllocation] = await publicClient.readContract({
-      address: STAKING_ADDRESS,
-      abi: STAKING_ABI,
-      functionName: "previewEwcAllocation",
-      args: [amountWei],
-    });
-
-    if (expectedAllocation === 0n) {
-      throw new Error("Invalid EWC allocation");
-    }
-
-    const minimum =
-      expectedAllocation - (expectedAllocation * TX_SLIPPAGE_BPS) / BPS;
-
-    if (minimum === 0n) {
-      throw new Error("Minimum EWC allocation too low");
-    }
-
-    return minimum;
-  };
-
   // =========================================================
   // STAKING TRANSACTION
   // =========================================================
@@ -483,10 +461,10 @@ const Investment = () => {
     setTxError("");
 
     // Regular staking must not be accessible
-    // before December 1, 2026.
+    // before January 14, 2027.
 
     if (Date.now() < STAKING_START) {
-      setTxError("Regular staking opens on December 1, 2026.");
+      setTxError("Regular staking opens on January 14, 2027.");
       return;
     }
 
@@ -576,7 +554,6 @@ const Investment = () => {
       setTxStatus("investing");
 
       const minEwcOut = await getInternalMinEwcOut(amountWei);
-      const minAllocatedEWC = await getMinAllocatedEWC(amountWei);
       const deadline = BigInt(Math.floor(Date.now() / 1000) + 300);
 
       let depositHash;
@@ -585,14 +562,15 @@ const Investment = () => {
           address: STAKING_ADDRESS,
           abi: STAKING_ABI,
           functionName: "deposit",
-          args: [amountWei, minEwcOut, minAllocatedEWC, deadline],
+              args: [amountWei, minEwcOut, deadline],
+
         });
       } else {
         depositHash = await writeContract({
           address: STAKING_ADDRESS,
           abi: STAKING_ABI,
           functionName: "depositFor",
-          args: [beneficiary, amountWei, minEwcOut, minAllocatedEWC, deadline],
+            args: [beneficiary, amountWei, minEwcOut, deadline],
         });
       }
 
@@ -658,7 +636,7 @@ const Investment = () => {
   };
 
   // =========================================================
-  // COMING SOON — BEFORE DECEMBER 1
+  // COMING SOON — BEFORE January 14
   // =========================================================
 
   if (stakingNotStarted) {
@@ -666,7 +644,7 @@ const Investment = () => {
       <UserLayout
         user={layoutUser}
         title="EWC Staking"
-        subtitle="Coming December 1, 2026"
+        subtitle="Coming January 14, 2027"
       >
         <div className={comingStyles.page}>
           <div className={comingStyles.backgroundGlow} />
@@ -687,8 +665,8 @@ const Investment = () => {
             </h1>
 
             <p className={comingStyles.description}>
-              A new chapter of Elevate World Community begins on December 1,
-              2026.
+              A new chapter of Elevate World Community begins on January 14,
+              2027.
               <br />
               Regular EWC staking will become available after the Private Sale
               concludes.
@@ -700,7 +678,7 @@ const Investment = () => {
               <div>
                 <span>OFFICIAL STAKING LAUNCH</span>
 
-                <strong>December 1, 2026</strong>
+                <strong>January 14, 2027</strong>
               </div>
             </div>
 
@@ -776,7 +754,7 @@ const Investment = () => {
               <ShieldCheck size={16} />
 
               <span>
-                Regular staking opens automatically on December 1, 2026 at 00:00
+                Regular staking opens automatically on January 14, 2027 at 00:00
                 UTC.
               </span>
             </div>
@@ -787,7 +765,7 @@ const Investment = () => {
   }
 
   // =========================================================
-  // REGULAR STAKING — DECEMBER 1 ONWARD
+  // REGULAR STAKING — January 14 ONWARD
   // =========================================================
 
   let buttonText = "Enter Staking Amount";

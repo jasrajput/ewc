@@ -1244,7 +1244,7 @@ const Presale = () => {
 
                   <p>
                     The 100-day waiting period for staking rewards begins
-                    December 1, 2026 for all Private Sale purchases.
+                    January 14, 2027 for all Private Sale purchases.
                   </p>
                 </div>
               </div>
@@ -1532,7 +1532,7 @@ const Presale = () => {
             <div className={styles.timelineCard}>
               <span>03</span>
 
-              <h3>December 1, 2026</h3>
+              <h3>January 14, 2027</h3>
 
               <strong>Staking Rewards Waiting Period Starts</strong>
 
